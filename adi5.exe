@@ -1,0 +1,3 @@
+import shutil
+
+shutil.copy("87shutilmodule.py","adi5.exe") #To copy one file to other

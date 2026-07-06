@@ -1,0 +1,47 @@
+class Solution {
+public:
+    bool isAnagram(string s1, string s2){
+        if((s1.size() != s2.size()) || (s2.size() == 0)){
+            return false;
+        }
+
+        for(int i=0; i<s1.size(); i++){
+            size_t pos = s2.find(s1[i]); // gives pos = i
+            if(pos == string::npos){
+                return false;
+            }else{
+                s2.erase(pos,1);
+            }
+        }
+        return true;
+    }
+
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        vector<vector<string>> ans;
+        vector<string> s;
+
+        if(strs.size() == 0){
+            return {{""}};
+        }
+        if(strs.size() == 1){
+            return {strs};
+        }
+
+        while(strs.size() != 0){
+            s.push_back(strs[0]);
+            for(int j=1; j<strs.size();){
+                if(isAnagram(strs[0],strs[j])){
+                    s.push_back(strs[j]);
+                    strs.erase(strs.begin()+j);
+                }else{
+                    j++;
+                }
+            }
+            ans.push_back(s);
+            s.clear();
+            strs.erase(strs.begin());
+        }
+        return ans;
+        
+    }
+};
